@@ -7,7 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: krdlab/setup-haxe@v4
+      - uses: krdlab/setup-haxe@v2
         with:
           haxe-version: 4.2.5
 
