@@ -1,0 +1,52 @@
+name: Build Grafex Android
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: krdlab/setup-haxe@v1
+        with:
+          haxe-version: 4.2.5
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: nttld/setup-ndk@v1
+        id: ndk
+        with:
+          ndk-version: r21e
+
+      - name: Install libraries
+        run: |
+          haxelib install hxcpp 4.2.1 --quiet
+          haxelib install lime 8.0.2 --quiet
+          haxelib install openfl 9.2.2 --quiet
+          haxelib install flixel 5.3.1 --quiet
+          haxelib install flixel-tools 1.5.1 --quiet
+          haxelib install flixel-ui 2.5.0 --quiet
+          haxelib install flixel-addons 3.1.1 --quiet
+          haxelib install hscript --quiet
+          haxelib install actuate --quiet
+          haxelib git linc_luajit https://github.com/nebulazorua/linc_luajit --quiet
+
+      - name: Configure Android
+        run: |
+          haxelib run lime config ANDROID_SDK $ANDROID_HOME
+          haxelib run lime config ANDROID_NDK_ROOT ${{ steps.ndk.outputs.ndk-path }}
+          haxelib run lime config JAVA_HOME $JAVA_HOME_11_X64
+          haxelib run lime config ANDROID_SETUP true
+
+      - name: Build APK
+        run: haxelib run lime build android -final
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grafex-apk
+          path: export/release/android/bin/app/build/outputs/apk/release/*.apk
