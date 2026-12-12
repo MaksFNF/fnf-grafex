@@ -2402,7 +2402,7 @@ class PlayState extends MusicBeatState
 
 	public function startCountdown():Void
 	{
-		GrfxLogger.log('info', 'Successfully Loaded "'+SONG.song+'" on '+storyDifficultyText);
+		GrfxLogger.log('info', 'Successfully Loaded "'+SONG.song+'" on '+SONG.song);
 		GrfxLogger.log('info', 'Stage: '+curStage.toUpperCase());
 		GrfxLogger.log('info', 'Boyfriend: '+SONG.player1.toUpperCase());
 		GrfxLogger.log('info', 'Girlfriend: '+SONG.gfVersion.toUpperCase());
