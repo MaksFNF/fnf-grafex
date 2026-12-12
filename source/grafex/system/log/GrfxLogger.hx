@@ -160,7 +160,6 @@ class GrfxLogger
         
         close();
         
-		DiscordClient.shutdown();
 		Sys.exit(1);
         #end
     }
