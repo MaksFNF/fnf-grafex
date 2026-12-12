@@ -1389,7 +1389,7 @@ for(mod in Paths.getGlobalMods())
 			shiftNotes(Std.int(stepperShiftNoteDial.value),Std.int(stepperShiftNoteDialstep.value),Std.int(stepperShiftNoteDialms.value));
 		});
 
-		var playbackRate_Slider = new FlxUISlider(this, 'playbackRate', waveformUseVoices.x-5, check_vortex.y-15, 0.25, 3, 150, null, 5, FlxColor.WHITE, FlxColor.BLACK);
+		var playbackRate_Slider = new FlxUISlider(this, 'playbackRate', instVolume.x-5, check_vortex.y-15, 0.25, 3, 150, null, 5, FlxColor.WHITE, FlxColor.BLACK);
 		var default_playbackRate:FlxButton = new FlxButton(playbackRate_Slider.x , 200, 'Default Rate', function() {
 			set_playbackRate(1);
 		});
