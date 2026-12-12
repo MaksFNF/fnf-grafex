@@ -377,8 +377,6 @@ class FreeplayState extends MusicBeatState
 
 				Application.current.window.title = Main.appTitle + ' - ' + listenin;
 
-				DiscordClient.changePresence(listenin, null);
-
                 if (PlayState.SONG.needsVoices)
 					vocals = new FlxSound().loadEmbedded(Paths.voices(PlayState.SONG.song));
 				else
